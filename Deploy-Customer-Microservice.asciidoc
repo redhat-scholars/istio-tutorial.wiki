@@ -1,0 +1,38 @@
+On the root of your `istio-tutorial` repository, build the Java artifact and the respective container image:
+
+```bash
+cd customer
+mvn clean package
+docker build -t example/customer .
+```
+
+Create the Kubernetes `deployment` and `service`, and then expose it through an OpenShift route (this way it will be accessible by a DNS hostname):
+
+```bash
+oc apply -f <(istioctl kube-inject -f src/main/kubernetes/Deployment.yml) -n tutorial
+oc create -f src/main/kubernetes/Service.yml -n tutorial
+oc expose service customer
+```
+
+Check the status of your pods:
+
+```bash
+oc get pods
+```
+
+And wait until all of them are ready. You should expect a result similar to this one:
+
+```bash
+NAME                                 READY     STATUS    RESTARTS   AGE
+customer-3717664517-rblt7            2/2       Running   0          1h
+```
+
+Test the endpoint:
+
+```bash
+curl customer-tutorial.$(minishift ip).nip.io
+```
+
+---
+
+Next Step: link:Deploy-Preference-Microservice[Deploy Preference Microservice]
