@@ -2,4 +2,4 @@
 
 Share More. Learn More. Code More.
 
-Join https://developers.redhat.com
+Join https://developers.redhat.com[developers.redhat.com]
