@@ -1,3 +1,5 @@
+### Create the container image
+
 On the root of your `istio-tutorial` repository, build the Java artifact and the respective container image:
 
 ```bash
@@ -5,6 +7,8 @@ cd customer
 mvn clean package
 docker build -t example/customer .
 ```
+
+### Deploy and expose the service
 
 Create the Kubernetes `deployment` and `service`, and then expose it through an OpenShift route (this way it will be accessible by a DNS hostname):
 
@@ -27,10 +31,40 @@ NAME                                 READY     STATUS    RESTARTS   AGE
 customer-3717664517-rblt7            2/2       Running   0          1h
 ```
 
-Test the endpoint:
+### Test the endpoint
+
+Send an HTTP request to your endpoint:
 
 ```bash
 curl customer-tutorial.$(minishift ip).nip.io
+```
+
+You will get the following expected error, since we didn't deploy the other microservices yet:
+
+```
+customer => I/O error on GET request for "http://preference:8080": preference; nested exception is java.net.UnknownHostException: preference
+```
+
+### Check the logs
+
+Use `stern` to get the logs of your application:
+
+```bash
+stern customer -c customer
+```
+
+You should see a stacktrace containing this cause:
+
+```
+org.springframework.web.client.ResourceAccessException: I/O error on GET request for "http://preference:8080": preference; nested exception is java.net.UnknownHostException: preference
+```
+
+### Cleanup
+
+Move back to the root of your `istio-tutorial` repository:
+
+```bash
+cd ..
 ```
 
 ---
