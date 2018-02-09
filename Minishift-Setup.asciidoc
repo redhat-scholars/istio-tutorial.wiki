@@ -11,7 +11,7 @@ minishift config set openshift-version v3.7.0
 minishift start
 ```
 
-And now setup your environment variables to point to your minishift running instance, and login:
+Setup your environment variables to point to your minishift running instance, and login:
 
 ```bash
 eval $(minishift oc-env)
