@@ -1,10 +1,10 @@
-The following command will download the latest Istio version (0.5.0) and extract its contents in your current folder:
+Download the Istio release artifact and extract its contents in your current folder:
 
 ```bash
 curl -L https://github.com/istio/istio/releases/download/0.5.0/istio-0.5.0-osx.tar.gz | tar xz
 ```
 
-Change to the Istio installation folder and run this command to set it up on your minishift instance:
+Change to the Istio installation folder and create your minishift instance:
 ```bash
 cd istio-0.5.0
 ```
@@ -28,13 +28,13 @@ oc expose svc prometheus
 oc process -f https://raw.githubusercontent.com/jaegertracing/jaeger-openshift/master/all-in-one/jaeger-all-in-one-template.yml | oc create -f -
 ```
 
-Now wait for the Istio components to be ready. This might take several minutes depending on your machine specifications and the bandwidth of your Internet connection. You can check the status of the components by running:
+Wait for the Istio components to be ready. This might take several minutes depending on your machine specifications and the bandwidth of your Internet connection. You can check the status of the components by running:
 
 ```bash
 oc get pods
 ```
 
-And wait until you have a result similar to this one:
+And wait until you get a result similar to this one:
 
 ```bash
 NAME                             READY     STATUS    RESTARTS   AGE
