@@ -1,4 +1,4 @@
-Assuming you already have the `minishift` command in your `PATH`:
+Configure your minishift instance, and start it:
 
 ```bash
 minishift profile set tutorial
@@ -11,7 +11,7 @@ minishift config set openshift-version v3.7.0
 minishift start
 ```
 
-Setup your environment variables to point to your minishift running instance, and login:
+Setup your environment variables to point to your minishift instance, and login:
 
 ```bash
 eval $(minishift oc-env)
