@@ -1,0 +1,20 @@
+Assuming you already have the `minishift` command in your `PATH`:
+
+```bash
+minishift profile set tutorial
+minishift config set memory 8GB
+minishift config set cpus 3
+minishift config set vm-driver virtualbox
+minishift config set image-caching true
+minishift addon enable admin-user
+minishift config set openshift-version v3.7.0
+minishift start
+```
+
+And now setup your environment variables to point to your minishift running instance, and login:
+
+```bash
+eval $(minishift oc-env)
+eval $(minishift docker-env)
+oc login $(minishift ip):8443 -u admin -p admin
+```
