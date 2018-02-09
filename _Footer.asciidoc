@@ -1,0 +1,6 @@
+---
+(C) 2018 Red Hat, Inc. All rights reserved.
+
+Share More. Learn More. Code More.
+
+Join https://developers.redhat.com
