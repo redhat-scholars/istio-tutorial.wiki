@@ -1,4 +1,4 @@
-. link:The-Istio-Tutorial[The Istio Tutorial]
+. link:Home[Home]
 . link:Minishift-Setup[Minishift Setup]
 . link:Istio-Installation[Istio Installation]
 . link:Deploy-Microservices[Deploy Microservices]
