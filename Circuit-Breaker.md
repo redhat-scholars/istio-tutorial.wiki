@@ -1,4 +1,4 @@
-### Fail Fast with Max Connections & Max Pending Requests
+# Fail Fast with Max Connections & Max Pending Requests
 
 First, you need to insure you have a `routerule` in place. Let's use a 50/50 split of traffic:
 
@@ -6,7 +6,7 @@ First, you need to insure you have a `routerule` in place. Let's use a 50/50 spl
 oc create -f istiofiles/route-rule-recommendation-v1_and_v2_50_50.yml -n tutorial
 ```
 
-#### Load test without circuit breaker
+## Load test without circuit breaker
 
 Let's perform a load test in our system with `siege`. We'll have 20 clients sending 2 concurrent requests each:
 
@@ -31,7 +31,7 @@ istioctl get destinationpolicies -n tutorial
 More information on the fields for the simple circuit-breaker
 https://istio.io/docs/reference/config/istio.routing.v1alpha1.html#CircuitBreaker.SimpleCircuitBreakerPolicy
 
-#### Load test with circuit breaker
+## Load test with circuit breaker
 
 Now let's see what is the behavior of the system running `siege` again:
 
@@ -43,14 +43,14 @@ siege -r 2 -c 20 -v customer-tutorial.$(minishift ip).nip.io
 
 You can run siege multiple times, but in all of the executions you should see some `503` errors being displayed in the results. That's the circuit breaker being opened whenever Istio detects more than 1 pending request being handled by the deployment.
 
-#### Clean up
+## Clean up
 
 ```bash
 oc delete routerule recommendation-v1-v2 -n tutorial
 istioctl delete -f istiofiles/recommendation_cb_policy_version_v2.yml
 ```
 
-### Pool Ejection
+# Pool Ejection
 
 Pool ejection or *outlier detection* is a resilience strategy that takes place whenever we have a pool of instances to serve a client request. If the request is forwarded to a certain instance and it fails (e.g. returns a 50x error code), then Istio will eject this instance from the pool for a certain *sleep window*. In our example the sleep window is configured to be 15s. This increases the overall availability by making sure that only healthy requests participate in the pool of instances.
 
@@ -60,7 +60,7 @@ First, you need to insure you have a `routerule` in place. Let's use a 50/50 spl
 oc create -f istiofiles/route-rule-recommendation-v1_and_v2_50_50.yml -n tutorial
 ```
 
-#### Scale number of instances of `v2` deployment
+## Scale number of instances of `v2` deployment
 
 ```bash
 oc scale deployment recommendation-v2 --replicas=2 -n tutorial
@@ -69,7 +69,7 @@ oc get pods -w
 
 Wait for all the pods to be in the ready state.
 
-#### Test behavior without failing instances
+## Test behavior without failing instances
 
 Throw some requests at the customer endpoint:
 
@@ -106,7 +106,7 @@ customer => preference => recommendation v2 from '2036617847-hdjv2': 219
 customer => preference => recommendation v2 from '2036617847-hdjv2': 220
 ```
 
-#### Test behavior with failing instance and without pool ejection
+## Test behavior with failing instance and without pool ejection
 
 Let's get the name of the pods from recommendation `v2`:
 
@@ -167,7 +167,7 @@ customer => preference => recommendation v2 from '2036617847-hdjv2': 251
 customer => 503 preference => 503 recommendation misbehavior from '2036617847-spdrb'
 ```
 
-#### Test behavior with failing instance and with pool ejection
+## Test behavior with failing instance and with pool ejection
 
 Now let's add the pool ejection behavior:
 
@@ -229,7 +229,7 @@ customer => preference => recommendation v1 from '2039379827-jmm6x': 529
 customer => preference => recommendation v2 from '2036617847-hdjv2': 270
 ```
 
-#### Ultimate resilience with retries, circuit breaker, and pool ejection
+## Ultimate resilience with retries, circuit breaker, and pool ejection
 
 Even with pool ejection your application doesn't *look* that resilient. That's probably because we're still letting some errors to be propagated to our clients. But we can improve this. If we have enough instances and/or versions of a specific service running into our system, we can combine multiple Istio capabilities to achieve the ultimate backend resilience:
 - **Circuit Breaker** to avoid multiple concurrent requests to an instance;
@@ -290,7 +290,7 @@ customer => preference => recommendation v1 from '2039379827-jmm6x': 554
 
 Our misbehaving pod `recommendation-v2-2036617847-spdrb` never shows up in the console, thanks to pool ejection and retry.
 
-#### Clean up
+## Clean up
 
 ```bash
 oc scale deployment recommendation-v2 --replicas=1 -n tutorial
