@@ -24,8 +24,6 @@ But suppose that in a production system this 3s delay was caused by too many con
 
 ```bash
 istioctl create -f istiofiles/recommendation_cb_policy_version_v2.yml -n tutorial
-
-istioctl get destinationpolicies -n tutorial
 ```
 
 More information on the fields for the simple circuit-breaker
