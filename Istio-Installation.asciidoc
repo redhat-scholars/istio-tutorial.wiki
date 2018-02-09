@@ -50,3 +50,4 @@ servicegraph-1100735962-tdh78    1/1       Running   0          4m
 
 ---
 Next Step: link:Deploy-Microservices[Deploy Microservices]
+Previous Step: link:Minishift-Setup[Minishift Setup]
