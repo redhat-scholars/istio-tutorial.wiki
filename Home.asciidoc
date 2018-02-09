@@ -1,1 +1,5 @@
 Welcome to the istio-tutorial wiki!
+
+---
+
+Next Step: link:Minishift-Setup[Minishift Setup]
