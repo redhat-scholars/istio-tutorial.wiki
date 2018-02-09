@@ -165,7 +165,7 @@ customer => preference => recommendation v2 from '2036617847-hdjv2': 251
 customer => 503 preference => 503 recommendation misbehavior from '2036617847-spdrb'
 ```
 
-## Test behavior with failing instance and with pool ejection
+## Test behavior with failing instance and pool ejection
 
 Now let's add the pool ejection behavior:
 
