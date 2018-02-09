@@ -4,7 +4,7 @@ Download the Istio release artifact and extract its contents in your current fol
 curl -L https://github.com/istio/istio/releases/download/0.5.0/istio-0.5.0-osx.tar.gz | tar xz
 ```
 
-Change to the Istio installation folder and create your minishift instance:
+Change to the Istio installation folder and install the Istio components on your minishift instance:
 ```bash
 cd istio-0.5.0
 ```
