@@ -1,0 +1,49 @@
+The following command will download the latest Istio version (0.5.0) and extract its contents in your current folder:
+
+```bash
+curl -L https://github.com/istio/istio/releases/download/0.5.0/istio-0.5.0-osx.tar.gz | tar xz
+```
+
+Change to the Istio installation folder and run this commands to set it up on your minishift instance:
+```bash
+cd istio-0.5.0
+```
+
+```bash
+oc login $(minishift ip):8443 -u admin -p admin
+oc adm policy add-scc-to-user anyuid -z istio-ingress-service-account -n istio-system
+oc adm policy add-scc-to-user anyuid -z istio-egress-service-account -n istio-system
+oc adm policy add-scc-to-user anyuid -z default -n istio-system
+oc create -f install/kubernetes/istio.yaml
+oc project istio-system
+oc expose svc istio-ingress
+oc apply -f install/kubernetes/addons/prometheus.yaml
+oc apply -f install/kubernetes/addons/grafana.yaml
+oc apply -f install/kubernetes/addons/servicegraph.yaml
+## Workaround for servicegraph bug https://github.com/istio/issues/issues/179
+oc set image deploy/servicegraph servicegraph="docker.io/istio/servicegraph:0.4.0"
+oc expose svc servicegraph
+oc expose svc grafana
+oc expose svc prometheus
+oc process -f https://raw.githubusercontent.com/jaegertracing/jaeger-openshift/master/all-in-one/jaeger-all-in-one-template.yml | oc create -f -
+```
+
+Now wait for the Istio components to be ready. This might take several minutes depending on your machine specifications and the bandwidth of your Internet connection. You can check the status of the components by running:
+
+```bash
+oc get pods
+```
+
+And wait until you have a result similar to this one:
+
+```bash
+NAME                             READY     STATUS    RESTARTS   AGE
+grafana-3617079618-4qs2b         1/1       Running   0          4m
+istio-ca-1363003450-tfnjp        1/1       Running   0          4m
+istio-ingress-1005666339-vrjln   1/1       Running   0          4m
+istio-mixer-465004155-zn78n      3/3       Running   0          5m
+istio-pilot-1861292947-25hnm     2/2       Running   0          4m
+jaeger-210917857-2w24f           1/1       Running   0          4m
+prometheus-168775884-dr5dm       1/1       Running   0          4m
+servicegraph-1100735962-tdh78    1/1       Running   0          4m
+```
